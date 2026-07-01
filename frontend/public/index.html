@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistema de Mascotas</title>
+</head>
+<body>
+    <h2>Seleccione una opcion</h2>
+    <select id="menu_principal" onchange="cambiarVista()">
+        <option value="nada">Seleccione...</option>
+        <option value="reporte">Reportar Mascota Perdida</option>
+        <option value="cuidador">Registrar Cuidador</option>
+    </select>
+
+    <div id="vista_reporte" style="display: none;">
+        <h2>Reportar Mascota Perdida</h2>
+        <label>Nombre mascota:</label><br>
+        <input type="text" id="nombre_mascota"><br><br>
+        
+        <label>Especie:</label><br>
+        <select id="especie">
+            <option value="Perro">Perro</option>
+            <option value="Gato">Gato</option>
+            <option value="Otro">Otro</option>
+        </select><br><br>
+
+        <label>Raza:</label><br>
+        <input type="text" id="raza"><br><br>
+
+        <label>Descripcion:</label><br>
+        <input type="text" id="descripcion"><br><br>
+
+        <label>URL de foto:</label><br>
+        <input type="text" id="foto"><br><br>
+        
+        <label>Latitud GPS:</label><br>
+        <input type="text" id="lat" value="-12"><br><br>
+        
+        <label>Longitud GPS:</label><br>
+        <input type="text" id="lng" value="-77"><br><br>
+
+        <button onclick="reportarPerdida()">Enviar Reporte</button>
+    </div>
+
+    <div id="vista_cuidador" style="display: none;">
+        <h2>Registrar Cuidador</h2>
+        <label>Nombre cuidador:</label><br>
+        <input type="text" id="nombre_cuidador"><br><br>
+        
+        <label>Rol:</label><br>
+        <select id="rol">
+            <option value="Solidario">Solidario</option>
+            <option value="Profesional">Profesional</option>
+            <option value="Especializado">Especializado</option>
+        </select><br><br>
+
+        <label>Recibir Alertas:</label><br>
+        <select id="alertas">
+            <option value="Si">Si</option>
+            <option value="No">No</option>
+        </select><br><br>
+
+        <button onclick="registrarCuidador()">Guardar Cuidador</button>
+    </div>
+
+    <script>
+        function cambiarVista() {
+            // Obtiene la oppcion seleccionada
+            let op = document.getElementById("menu_principal").value;
+            // Oculta la vista reporte
+            document.getElementById("vista_reporte").style.display = "none";
+            // Oculta la vista cuidador
+            document.getElementById("vista_cuidador").style.display = "none";
+
+            // Valida si es reporte
+            if (op == "reporte") {
+                // Muestra la vista del reporte
+                document.getElementById("vista_reporte").style.display = "block";
+            }
+            // Valida si es cuidador
+            if (op == "cuidador") {
+                // Muestra la vista del cuidador
+                document.getElementById("vista_cuidador").style.display = "block";
+            }
+        }
+
+        function registrarCuidador() {
+            let n = document.getElementById("nombre_cuidador").value;
+            let r = document.getElementById("rol").value;
+            let a = document.getElementById("alertas").value;
+
+            // Preparando los datos
+            let datos = {
+                nombre: n,
+                rol: r,
+                alertas: a
+            };
+
+            // Envia una peticion post
+            fetch('http://localhost:5000/cuidador', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(datos)
+            })
+            .then(function(respuesta) {
+                return respuesta.json();
+            })
+            .then(function(data) {
+                alert(data.mensaje);
+            });
+        }
+
+        function reportarPerdida() {
+            let n = document.getElementById("nombre_mascota").value;
+            let e = document.getElementById("especie").value;
+            let r = document.getElementById("raza").value;
+            let d = document.getElementById("descripcion").value;
+            let f = document.getElementById("foto").value;
+            let lat = document.getElementById("lat").value;
+            let lng = document.getElementById("lng").value;
+
+            // Preparando los datos
+            let datos = {
+                nombre: n,
+                especie: e,
+                raza: r,
+                descripcion: d,
+                foto: f,
+                latitud: lat,
+                longitud: lng
+            };
+
+            // Envia una peticion post
+            fetch('http://localhost:5000/reportar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(datos)
+            })
+            .then(function(respuesta) {
+                return respuesta.json();
+            })
+            .then(function(data) {
+                alert(data.mensaje);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Base de Datos</title>
+</head>
+<body>
+    <h2>Registros en el Sistema</h2>
+    <div id="lista-datos"></div>
+
+    <script>
+        // Pide datos al backend
+        fetch('http://localhost:5000/datos')
+        .then(function(respuesta) {
+            // Convierte a json
+            return respuesta.json();
+        })
+        .then(function(data) {
+            let contenedor = document.getElementById("lista-datos");
+            // Muestra en texto
+            contenedor.innerHTML = "<pre>" + JSON.stringify(data, null, 2) + "</pre>";
+        });
+    </script>
+</body>
+</html>
